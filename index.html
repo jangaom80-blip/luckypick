@@ -511,6 +511,21 @@
 
   <script>
     const WORKER_URL = "https://coupang-api.aom100.workers.dev";
+    // 쿠팡 파트너스 채널 아이디(partners.coupang.com > 마이페이지 > 채널 아이디 관리에 실제 등록된 값만 사용)
+    // 미등록·삭제된 채널 아이디는 정산에서 제외되므로 등록된 값 하나만 붙인다.
+    const COUPANG_CHANNEL_ID = "luckypicklotto";
+
+    function withCoupangChannel(url) {
+      if (!url) return url;
+      const clean = String(url);
+      if (/[?&]subid=/i.test(clean)) return clean;
+      return clean + (clean.indexOf('?') === -1 ? '?' : '&') + 'subId=' + encodeURIComponent(COUPANG_CHANNEL_ID);
+    }
+
+    // 페이지 내 모든 정적 쿠팡 링크(상품 카드·모달 버튼 등)에 채널 아이디 부착
+    document.querySelectorAll('a[href*="link.coupang.com"]').forEach(function (a) {
+      a.href = withCoupangChannel(a.href);
+    });
     let currentSets = [];
 
     function quickSearch(word) {
@@ -532,7 +547,7 @@
       resultArea.innerHTML = `<div class="search-status-msg">🔍 쿠팡에서 '${keyword}' 실시간 최저가를 찾는 중...</div>`;
 
       try {
-        const res = await fetch(`${WORKER_URL}/?keyword=${encodeURIComponent(keyword)}&limit=6`);
+        const res = await fetch(`${WORKER_URL}/?keyword=${encodeURIComponent(keyword)}&limit=6&subId=${encodeURIComponent(COUPANG_CHANNEL_ID)}`);
         const json = await res.json();
 
         const products = json?.data?.productData || [];

@@ -305,6 +305,22 @@
     const ELEMENTS = ["목(木)", "화(火)", "토(土)", "금(金)", "수(水)"];
     const TIME_NAMES = ["자시(子時)", "축시(丑時)", "인시(寅時)", "묘시(卯時)", "진시(辰時)", "사시(巳時)", "오시(午時)", "미시(未時)", "신시(申時)", "유시(酉時)", "술시(戌時)", "해시(亥時)"];
 
+    // 쿠팡 파트너스 채널 아이디(등록된 값만 사용 — 미등록·삭제된 값은 정산에서 제외됨)
+    const COUPANG_CHANNEL_ID = "statlabsaju";
+    const COUPANG_CHANNEL_ID_TIKTOK = "luckypicktiktok";
+    const TIKTOK_UA_PATTERN = /TikTok|BytedanceWebview|musical_ly|Bytedance/i;
+
+    function getCoupangChannelId() {
+      return TIKTOK_UA_PATTERN.test(navigator.userAgent || "") ? COUPANG_CHANNEL_ID_TIKTOK : COUPANG_CHANNEL_ID;
+    }
+
+    function withCoupangChannel(url) {
+      if (!url) return url;
+      const clean = String(url);
+      if (/[?&]subid=/i.test(clean)) return clean;
+      return clean + (clean.indexOf('?') === -1 ? '?' : '&') + 'subId=' + encodeURIComponent(getCoupangChannelId());
+    }
+
     const REMEDIES = {
       "목(木)": {
         desc: "성장과 활력을 주관하는 목(木) 기운이 부족합니다. 푸른 원석과 생기 넘치는 나무 기운을 곁에 두어 재물운을 틔워야 합니다.",
@@ -425,7 +441,7 @@
       buttonsContainer.innerHTML = "";
       remedy.items.forEach(item => {
         const a = document.createElement("a");
-        a.href = item.url;
+        a.href = withCoupangChannel(item.url);
         a.target = "_blank";
         a.className = "btn-product";
         a.innerHTML = `<span>${item.name}</span><span>처방템 보기 ↗</span>`;
