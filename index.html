@@ -17,385 +17,524 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --card-bg: #151b28;
-      --card-border: #242e42;
-      --text-white: #f8fafc;
-      --text-sub: #94a3b8;
-      --text-muted: #64748b;
-      --primary-gold: #f59e0b;
+      --bg: #070b14;
+      --bg-2: #0a101d;
+      --card: rgba(15, 22, 38, 0.72);
+      --card-strong: rgba(12, 19, 33, 0.9);
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.26);
+      --text: #f1f5f9;
+      --sub: #94a3b8;
+      --muted: #7c8ba1;
+      --gold: #f5b942;
+      --gold-2: #d97706;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --sapphire: #3b82f6;
+      --sapphire-2: #1d4ed8;
+      --red: #f87171;
+      --green: #34d399;
+      --radius: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
-    body { background-color: var(--bg-dark); color: var(--text-white); padding: 18px 14px 40px; -webkit-font-smoothing: antialiased; }
-    .container { max-width: 480px; margin: 0 auto; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
 
-    header { text-align: center; margin-bottom: 14px; }
-    .badge-top { display: inline-block; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--primary-gold); font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
-    h1 { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 4px; }
-    .sub-title { font-size: 12px; color: var(--text-sub); }
+    html { background: var(--bg); }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      padding: 20px 14px 46px;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(900px 480px at 88% -8%, rgba(37, 99, 235, 0.24), transparent 62%),
+        radial-gradient(720px 440px at -12% 5%, rgba(245, 158, 11, 0.14), transparent 62%),
+        radial-gradient(760px 520px at 50% 112%, rgba(59, 130, 246, 0.11), transparent 62%),
+        #070b14;
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.2px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 68%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 68%);
+      z-index: 0;
+    }
+    .container { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
 
-    /* 쿠팡 파트너스 필수 대가성 문구 (최상단 배치) */
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+    /* ================= Header ================= */
+    header { text-align: center; margin-bottom: 6px; }
+    .brand-line {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.62); border: 1px solid var(--line);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: pulse 2.2s ease-in-out infinite; }
+    .brand-line .ver { color: var(--gold); font-weight: 900; letter-spacing: 0.08em; }
+    h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.7px; line-height: 1.25; color: #f8fafc; }
+    h1 .gold-text {
+      background: linear-gradient(115deg, #fde68a 0%, #f5b942 42%, #f59e0b 68%, #fde68a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sub-title { margin-top: 7px; font-size: 12px; color: var(--sub); letter-spacing: -0.1px; }
+
+    /* ================= 쿠팡 파트너스 필수 대가성 문구 (최상단 배치) ================= */
     .coupang-disclosure-top {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1.5px solid #fbbf24;
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 16px;
+      position: relative;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin: 14px 0 14px;
       text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 20px rgba(245, 158, 11, 0.08);
     }
     .coupang-disclosure-top p {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #fde68a;
-      line-height: 1.45;
+      line-height: 1.5;
       margin: 0;
+      letter-spacing: -0.1px;
     }
 
+    /* ================= Glass Panel ================= */
+    .glass {
+      background: linear-gradient(180deg, rgba(17, 25, 42, 0.8), rgba(10, 16, 29, 0.88));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+    .panel { padding: 14px; margin-bottom: 12px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .panel-title { font-size: 12.5px; font-weight: 800; color: #e2e8f0; letter-spacing: -0.2px; display: flex; align-items: center; gap: 6px; }
+    .panel-note { font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    /* ================= 전략 모드 선택 칩 ================= */
+    .strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .strat-chip {
+      position: relative;
+      text-align: left; cursor: pointer;
+      background: rgba(13, 20, 36, 0.66);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 11px 9px;
+      color: var(--text);
+      display: flex; flex-direction: column; gap: 3px;
+      min-width: 0;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+    }
+    .strat-chip:active { transform: scale(0.975); }
+    .strat-chip .chip-t { font-size: 12.5px; font-weight: 800; letter-spacing: -0.35px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .strat-chip .chip-d { font-size: 10px; color: var(--sub); line-height: 1.4; font-weight: 600; letter-spacing: -0.1px; word-break: keep-all; }
+    .strat-chip.active {
+      border-color: rgba(245, 185, 66, 0.68);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.07));
+      box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.22), 0 8px 22px rgba(245, 158, 11, 0.16);
+    }
+    .strat-chip.active .chip-t { color: #fde68a; }
+    .strat-chip.active .chip-d { color: #d6c08a; }
+    .strat-chip.active::after {
+      content: ""; position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%;
+      background: #fbbf24; box-shadow: 0 0 8px #fbbf24;
+    }
+    .data-basis {
+      margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(148, 163, 184, 0.14);
+      font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; font-weight: 600;
+    }
+
+    /* ================= 접이식 고정수 · 제외수 패널 ================= */
+    .cfg-panel { margin-bottom: 12px; overflow: hidden; }
+    .cfg-panel summary {
+      list-style: none; cursor: pointer; padding: 13px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      user-select: none;
+    }
+    .cfg-panel summary::-webkit-details-marker { display: none; }
+    .cfg-title { font-size: 12.5px; font-weight: 800; color: #e2e8f0; letter-spacing: -0.2px; }
+    .cfg-summary { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 185, 66, 0.32); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .cfg-summary::after { content: "▾"; font-size: 10px; transition: transform 0.2s ease; display: inline-block; }
+    .cfg-panel[open] .cfg-summary::after { transform: rotate(180deg); }
+    .cfg-body { padding: 2px 14px 14px; border-top: 1px solid rgba(148, 163, 184, 0.09); }
+    .cfg-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 9px; }
+    .seg { display: flex; background: rgba(8, 13, 24, 0.7); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 3px; }
+    .seg-btn { border: none; background: transparent; color: var(--sub); font-size: 11.5px; font-weight: 800; padding: 7px 11px; border-radius: 8px; cursor: pointer; letter-spacing: -0.2px; transition: all 0.15s ease; }
+    .seg-btn.active-fixed { background: linear-gradient(135deg, #fde68a, #f5b942 50%, #d97706); color: #2a1a02; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+    .seg-btn.active-excluded { background: linear-gradient(135deg, #fca5a5, #ef4444 55%, #b91c1c); color: #2a0505; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+    .btn-reset { border: 1px solid var(--line-strong); background: rgba(15, 23, 42, 0.6); color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 8px 11px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+    .btn-reset:active { background: rgba(148, 163, 184, 0.18); }
+    .cfg-hint { font-size: 10.5px; color: var(--muted); line-height: 1.5; margin-bottom: 4px; font-weight: 600; }
+
+    .num-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; margin: 9px 0 12px; }
+    .num-cell {
+      position: relative; aspect-ratio: 1 / 1; min-height: 31px;
+      border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.15);
+      background: rgba(13, 20, 36, 0.7); color: #cbd5e1;
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .num-cell:active { transform: scale(0.92); }
+    .num-cell.fixed {
+      background: linear-gradient(145deg, #fde68a 0%, #f5b942 45%, #d97706 100%);
+      border-color: #fde68a; color: #2a1a02;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28), 0 4px 14px rgba(245, 158, 11, 0.4);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .num-cell.excluded {
+      background: rgba(127, 29, 29, 0.2); border-color: rgba(248, 113, 113, 0.32); color: rgba(148, 163, 184, 0.38);
+    }
+    .num-cell.excluded::after {
+      content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 900; color: #f87171; text-shadow: 0 0 8px rgba(248, 113, 113, 0.75); line-height: 1;
+    }
+    .cfg-selected { display: flex; flex-direction: column; gap: 6px; }
+    .sel-line { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+    .sel-tag { flex: none; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 6px; letter-spacing: -0.1px; }
+    .sel-tag.gold { color: #fde68a; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 185, 66, 0.4); }
+    .sel-tag.red { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .sel-list { color: #cbd5e1; font-weight: 700; letter-spacing: 0.01em; line-height: 1.5; word-break: break-word; }
+
+    /* ================= 추출 버튼 ================= */
     .btn-generate {
-      width: 100%;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 14px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
+      position: relative; overflow: hidden; width: 100%;
+      border: none; cursor: pointer; border-radius: 16px;
+      padding: 16px 14px; margin-bottom: 14px;
+      font-size: 15.5px; font-weight: 900; letter-spacing: -0.35px; color: #221503;
+      background: linear-gradient(115deg, #fde68a 0%, #f5c04a 26%, #f59e0b 58%, #d97706 100%);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 53, 15, 0.28);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
     }
-    .btn-generate:active { transform: scale(0.98); }
+    .btn-generate::before {
+      content: ""; position: absolute; top: 0; left: -60%; width: 38%; height: 100%; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-20deg);
+      animation: shine 4.6s ease-in-out infinite;
+    }
+    @keyframes shine { 0%, 52% { left: -60%; } 86%, 100% { left: 135%; } }
+    .btn-generate:active { transform: scale(0.985); box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 
-    .set-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    /* ================= 세트 카드 ================= */
+    .set-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 12px; }
     .set-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      position: relative; overflow: hidden;
+      padding: 13px 13px 12px; border-radius: 18px;
+      background: linear-gradient(160deg, rgba(20, 29, 49, 0.84), rgba(10, 16, 29, 0.9));
+      border: 1px solid var(--line);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 10px 26px rgba(0, 0, 0, 0.32);
+      animation: cardIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--ci, 0) * 65ms);
     }
-    .set-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .set-name { font-size: 13.5px; font-weight: 900; color: #f8fafc; }
-    .set-stats { font-size: 11px; color: var(--text-sub); font-weight: 600; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .set-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.55), rgba(59, 130, 246, 0.45), transparent);
+      opacity: 0.6;
+    }
+    .set-card.top-grade { border-color: rgba(245, 185, 66, 0.34); }
+    .set-card.top-grade::before { opacity: 1; }
+    .set-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; gap: 8px; }
+    .set-id { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .set-letter { font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; color: #8fa0b8; white-space: nowrap; }
+    .set-letter b { color: #fde68a; font-size: 14.5px; letter-spacing: 0; margin-left: 2px; font-weight: 900; }
+    .grade { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em; }
+    .grade .g-k { font-size: 9px; font-weight: 800; opacity: 0.8; letter-spacing: 0; }
+    .grade-s { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #2a1a02; box-shadow: 0 0 14px rgba(245, 158, 11, 0.38); }
+    .grade-a { background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(96, 165, 250, 0.5); color: #93c5fd; }
+    .grade-b { background: rgba(100, 116, 139, 0.16); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+    .btn-copy-one {
+      flex: none; width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: rgba(13, 20, 36, 0.72); color: #cbd5e1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .btn-copy-one:active { background: rgba(245, 185, 66, 0.2); border-color: rgba(245, 185, 66, 0.65); color: #fde68a; transform: scale(0.93); }
 
-    .ball-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .ball-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; perspective: 700px; }
     .lotto-ball {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-      box-shadow: inset -2px -2px 5px rgba(0,0,0,0.4), 0 3px 6px rgba(0,0,0,0.3);
+      position: relative; flex: none;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900; letter-spacing: -0.5px; color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      box-shadow: inset -3px -4px 8px rgba(0, 0, 0, 0.38), inset 2px 2px 5px rgba(255, 255, 255, 0.3), 0 6px 11px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.07);
+      animation: ballIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+      transform-style: preserve-3d;
     }
-    .ball-y { background: radial-gradient(circle at 30% 30%, #fde047, #d97706); color: #000; }
-    .ball-b { background: radial-gradient(circle at 30% 30%, #60a5fa, #1d4ed8); }
-    .ball-r { background: radial-gradient(circle at 30% 30%, #f87171, #dc2626); }
-    .ball-g { background: radial-gradient(circle at 30% 30%, #94a3b8, #475569); }
-    .ball-e { background: radial-gradient(circle at 30% 30%, #4ade80, #15803d); }
-
-    .btn-copy-all {
-      width: 100%;
-      background: #182030;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 18px;
+    .lotto-ball::before {
+      content: ""; position: absolute; top: 5px; left: 8px; width: 14px; height: 8px; border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0));
+      transform: rotate(-28deg); filter: blur(0.4px); pointer-events: none;
     }
-    .btn-copy-all:active { background: #1e293b; color: #fff; }
+    .lotto-ball::after {
+      content: ""; position: absolute; bottom: 5px; right: 8px; width: 9px; height: 5px; border-radius: 50%;
+      background: rgba(0, 0, 0, 0.24); filter: blur(1px); transform: rotate(-25deg); pointer-events: none;
+    }
+    @keyframes ballIn {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.3) rotateX(-75deg); }
+      60% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+    }
+    .ball-y { background: radial-gradient(circle at 32% 26%, #fff8c4 0%, #fcd34d 22%, #f59e0b 58%, #b45309 88%, #78350f 100%); color: #3b1d00; text-shadow: 0 1px 1px rgba(255, 255, 255, 0.28); }
+    .ball-b { background: radial-gradient(circle at 32% 26%, #dbeafe 0%, #60a5fa 24%, #2563eb 60%, #1e40af 90%, #172554 100%); }
+    .ball-r { background: radial-gradient(circle at 32% 26%, #fee2e2 0%, #f87171 24%, #dc2626 60%, #991b1b 90%, #7f1d1d 100%); }
+    .ball-g { background: radial-gradient(circle at 32% 26%, #f1f5f9 0%, #94a3b8 24%, #475569 60%, #334155 90%, #0f172a 100%); }
+    .ball-e { background: radial-gradient(circle at 32% 26%, #dcfce7 0%, #4ade80 24%, #16a34a 60%, #15803d 90%, #052e16 100%); }
 
-    /* 쿠팡 파트너스 실시간 검색 + 2종 상품 고정 박스 */
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 11px; }
+    .metric { background: rgba(8, 13, 24, 0.62); border: 1px solid rgba(148, 163, 184, 0.1); border-radius: 10px; padding: 6px 3px 5px; text-align: center; }
+    .metric .m-k { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; letter-spacing: 0.03em; margin-bottom: 1px; }
+    .metric .m-v { display: block; font-size: 12.5px; font-weight: 900; color: #e2e8f0; letter-spacing: -0.2px; }
+
+    /* ================= 번호대 분포 미니 바 ================= */
+    .dist-card { padding: 13px 14px; margin-bottom: 12px; }
+    .dist-rows { display: flex; flex-direction: column; gap: 7px; }
+    .dist-row { display: grid; grid-template-columns: 44px 1fr 26px; align-items: center; gap: 8px; }
+    .dist-label { font-size: 10.5px; font-weight: 700; color: var(--sub); }
+    .dist-track { height: 8px; border-radius: 99px; background: rgba(148, 163, 184, 0.1); overflow: hidden; }
+    .dist-fill {
+      height: 100%; border-radius: 99px; width: 0;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.9), rgba(59, 130, 246, 0.9) 40%, rgba(245, 185, 66, 0.95));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
+      transform-origin: left center;
+      animation: growBar 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+    @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .dist-row.zero .dist-fill { background: rgba(148, 163, 184, 0.22); box-shadow: none; }
+    .dist-count { font-size: 11px; font-weight: 900; color: #e2e8f0; text-align: right; }
+
+    /* ================= 복사 / 저장 버튼 ================= */
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .btn-copy-all, .btn-save {
+      border-radius: 14px; padding: 14px 8px; cursor: pointer;
+      font-size: 12.5px; font-weight: 900; letter-spacing: -0.25px;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-copy-all { border: 1px solid rgba(245, 185, 66, 0.42); background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(13, 20, 36, 0.7)); color: #fde68a; }
+    .btn-copy-all:active { background: rgba(245, 158, 11, 0.28); transform: scale(0.98); }
+    .btn-save { border: 1px solid rgba(96, 165, 250, 0.42); background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(13, 20, 36, 0.7)); color: #bfdbfe; }
+    .btn-save:active { background: rgba(37, 99, 235, 0.32); transform: scale(0.98); }
+
+    /* ================= 내 번호 보관함 ================= */
+    .vault-box { padding: 14px; margin-bottom: 12px; }
+    .vault-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .vault-count { font-size: 10.5px; font-weight: 800; color: var(--gold); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 185, 66, 0.32); padding: 3px 9px; border-radius: 999px; }
+    .vault-empty { font-size: 11.5px; color: var(--muted); text-align: center; padding: 12px 4px 14px; line-height: 1.65; font-weight: 600; }
+    .vault-empty b { color: #cbd5e1; font-weight: 800; }
+    .vault-item { border: 1px solid var(--line); border-radius: 13px; background: rgba(8, 13, 24, 0.55); overflow: hidden; }
+    .vault-item + .vault-item { margin-top: 8px; }
+    .vault-item-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 11px; gap: 8px; }
+    .vault-meta { min-width: 0; }
+    .vault-date { font-size: 11.5px; font-weight: 800; color: #e2e8f0; letter-spacing: -0.1px; }
+    .vault-sub { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 3px; line-height: 1.45; word-break: keep-all; }
+    .vault-btns { display: flex; gap: 5px; flex: none; }
+    .vault-btn { border: 1px solid var(--line-strong); background: rgba(13, 20, 36, 0.7); color: #cbd5e1; border-radius: 9px; font-size: 10.5px; font-weight: 800; padding: 7px 9px; cursor: pointer; white-space: nowrap; }
+    .vault-btn:active { background: rgba(148, 163, 184, 0.18); }
+    .vault-btn.del { color: #f87171; border-color: rgba(248, 113, 113, 0.3); }
+    .vault-detail { display: none; padding: 4px 11px 11px; border-top: 1px dashed rgba(148, 163, 184, 0.14); }
+    .vault-item.open .vault-detail { display: block; }
+    .vault-line { display: flex; align-items: baseline; gap: 6px; padding: 7px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.07); }
+    .vault-line:last-of-type { border-bottom: none; }
+    .vl-name { flex: none; width: 12px; color: var(--gold); font-weight: 900; font-size: 11px; }
+    .vl-nums { flex: 1; min-width: 0; color: #e2e8f0; font-weight: 800; font-size: 11px; letter-spacing: 0.01em; white-space: nowrap; }
+    .vl-stats { flex: none; color: var(--muted); font-weight: 600; font-size: 9.5px; white-space: nowrap; }
+    .btn-load-saved {
+      width: 100%; margin-top: 8px; padding: 10px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(96, 165, 250, 0.4); background: rgba(37, 99, 235, 0.14);
+      color: #bfdbfe; font-size: 11px; font-weight: 800;
+    }
+    .btn-load-saved:active { background: rgba(37, 99, 235, 0.28); }
+
+    /* ================= 천명당 무료 오늘의 운세 배너 ================= */
+    .cheon-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-decoration: none; padding: 13px 14px; margin-bottom: 12px; border-radius: 16px;
+      background: linear-gradient(120deg, rgba(37, 99, 235, 0.22), rgba(13, 20, 36, 0.72) 55%, rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .cheon-banner:active { border-color: rgba(245, 185, 66, 0.6); }
+    .cheon-banner .cb-t { font-size: 12.5px; font-weight: 800; color: #e2e8f0; line-height: 1.45; letter-spacing: -0.2px; word-break: keep-all; }
+    .cheon-banner .cb-a { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 900; color: #fde68a; }
+    .cheon-banner .cb-go { flex: none; color: #93c5fd; font-size: 18px; font-weight: 900; }
+
+    /* ================= 쿠팡 파트너스 실시간 검색 + 2종 상품 고정 박스 ================= */
     .coupang-section {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px 14px;
-      margin-bottom: 16px;
+      background: linear-gradient(180deg, rgba(17, 25, 42, 0.8), rgba(10, 16, 29, 0.88));
+      border: 1px solid rgba(245, 185, 66, 0.2);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 14px 34px rgba(0, 0, 0, 0.36);
     }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-    .section-title { font-size: 14px; font-weight: 900; color: #f8fafc; display: flex; align-items: center; gap: 6px; }
-    .badge-rcmd { font-size: 10px; font-weight: 800; color: var(--primary-gold); background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); padding: 2px 6px; border-radius: 4px; }
-    .section-desc { font-size: 12px; color: #fde68a; font-weight: 700; margin-bottom: 12px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; gap: 8px; }
+    .section-title { font-size: 13.5px; font-weight: 900; color: #f8fafc; display: flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
+    .badge-rcmd { font-size: 10px; font-weight: 800; color: var(--gold); background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 185, 66, 0.4); padding: 2px 7px; border-radius: 999px; }
+    .section-desc { font-size: 11.5px; color: #d9c48d; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.1px; }
 
     /* 실시간 상품 검색 바 */
     .search-box-wrap {
-      background: #0b111e;
-      border: 1.5px solid #f59e0b;
-      border-radius: 12px;
+      background: rgba(8, 13, 24, 0.72);
+      border: 1px solid rgba(245, 185, 66, 0.48);
+      border-radius: 14px;
       padding: 10px;
       margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
-    .search-input-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
+    .search-input-row { display: flex; gap: 6px; margin-bottom: 8px; }
     .search-input {
-      flex: 1;
-      min-width: 0;
-      background: #151e30;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 700;
-      outline: none;
+      flex: 1; min-width: 0;
+      background: rgba(17, 26, 44, 0.9); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 13px; font-weight: 700; outline: none;
     }
-    .search-input:focus { border-color: #fbbf24; }
+    .search-input:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.12); }
     .search-input::placeholder { color: #64748b; font-weight: 500; }
     .btn-search {
       background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-      color: #0b0f19;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
+      color: #0b0f19; font-size: 12.5px; font-weight: 900; padding: 0 14px;
+      border-radius: 10px; border: none; cursor: pointer; white-space: nowrap;
     }
     .btn-search:active { transform: scale(0.97); }
 
     /* 추천 키워드 칩 */
-    .keyword-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .keyword-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .chip-btn {
-      background: #1a2234;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fcd34d;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+      background: rgba(26, 34, 52, 0.9); border: 1px solid rgba(245, 185, 66, 0.28);
+      color: #fcd34d; font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 7px; cursor: pointer;
     }
     .chip-btn:active { background: #f59e0b; color: #0b0f19; }
 
     /* 실시간 API 검색 결과 리스트 */
-    #searchResultArea {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #2e3b56;
-    }
-    .search-status-msg {
-      text-align: center;
-      font-size: 12.5px;
-      color: #fde68a;
-      padding: 14px 6px;
-      font-weight: 700;
-    }
-    .search-result-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    #searchResultArea { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(148, 163, 184, 0.2); }
+    .search-status-msg { text-align: center; font-size: 12px; color: #fde68a; padding: 14px 6px; font-weight: 700; }
+    .search-result-list { display: flex; flex-direction: column; gap: 8px; }
     .api-prod-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #172033;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 10px;
-      padding: 9px;
-      text-decoration: none;
-      transition: transform 0.15s ease;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(23, 32, 51, 0.85); border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: 12px; padding: 9px; text-decoration: none; transition: transform 0.15s ease;
     }
-    .api-prod-card:active { transform: scale(0.98); background: #1e2a42; }
-    .api-prod-thumb {
-      width: 58px;
-      height: 58px;
-      min-width: 58px;
-      border-radius: 8px;
-      background: #fff;
-      object-fit: contain;
-      padding: 2px;
-    }
+    .api-prod-card:active { transform: scale(0.98); background: rgba(30, 42, 66, 0.95); }
+    .api-prod-thumb { width: 58px; height: 58px; min-width: 58px; border-radius: 9px; background: #fff; object-fit: contain; padding: 2px; }
     .api-prod-body { flex: 1; min-width: 0; }
     .api-prod-badges { display: flex; gap: 4px; margin-bottom: 3px; }
     .api-badge-rocket { background: rgba(56, 189, 248, 0.2); color: #38bdf8; font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
     .api-badge-free { background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
-    .api-prod-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #f1f5f9;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      line-height: 1.3;
-      margin-bottom: 3px;
-    }
-    .api-prod-price { font-size: 13.5px; font-weight: 900; color: #fbbf24; }
+    .api-prod-name { font-size: 12px; font-weight: 700; color: #f1f5f9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.32; margin-bottom: 3px; }
+    .api-prod-price { font-size: 13px; font-weight: 900; color: #fbbf24; }
     .api-prod-go {
-      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-      color: #0b0f19;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 7px 9px;
-      border-radius: 7px;
-      white-space: nowrap;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #0b0f19;
+      font-size: 10.5px; font-weight: 900; padding: 7px 8px; border-radius: 8px; white-space: nowrap;
     }
 
     .item-list { display: flex; flex-direction: column; gap: 8px; }
     .item-row {
-      background: #0f1522;
-      border: 1px solid #232c3f;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-decoration: none;
-      color: inherit;
+      background: rgba(10, 16, 29, 0.66); border: 1px solid rgba(148, 163, 184, 0.13);
+      border-radius: 13px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      text-decoration: none; color: inherit; transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .item-left { display: flex; align-items: center; gap: 10px; }
+    .item-row:active { border-color: rgba(245, 185, 66, 0.5); background: rgba(20, 29, 49, 0.8); }
+    .item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .item-icon { font-size: 22px; flex-shrink: 0; }
-    .item-text strong { display: block; font-size: 12.5px; font-weight: 800; color: #f1f5f9; margin-bottom: 2px; }
-    .item-text span { font-size: 11px; color: var(--text-sub); display: block; }
+    .item-text strong { display: block; font-size: 12px; font-weight: 800; color: #f1f5f9; margin-bottom: 2px; letter-spacing: -0.2px; }
+    .item-text span { font-size: 10.5px; color: var(--sub); display: block; line-height: 1.4; }
     .btn-go {
-      background: #1e283d;
-      color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 6px;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
+      background: rgba(30, 40, 61, 0.9); color: #cbd5e1; font-size: 10.5px; font-weight: 800;
+      padding: 6px 9px; border-radius: 7px; white-space: nowrap; flex: none; display: flex; align-items: center;
     }
     .item-row:hover .btn-go { background: var(--primary-gold); color: #000; }
 
     /* 3개 사이트 순환 배너 */
     .cross-suite-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 15px 14px;
+      background: linear-gradient(180deg, rgba(17, 25, 42, 0.8), rgba(10, 16, 29, 0.88));
+      border: 1px solid var(--line);
+      border-radius: 18px; padding: 15px 14px; margin-bottom: 14px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 34px rgba(0, 0, 0, 0.34);
     }
-    .cross-suite-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: #e2e8f0;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .cross-suite-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .cross-suite-title { font-size: 12.5px; font-weight: 900; color: #e2e8f0; margin-bottom: 10px; text-align: center; letter-spacing: -0.2px; }
+    .cross-suite-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .cross-link-btn {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: #0f1522;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 11px 10px;
-      text-decoration: none;
-      text-align: center;
+      display: flex; flex-direction: column; justify-content: center;
+      background: rgba(10, 16, 29, 0.66); border: 1px solid var(--line-strong);
+      border-radius: 13px; padding: 11px 10px; text-decoration: none; text-align: center;
+      transition: border-color 0.15s ease;
     }
-    .cross-link-btn:active { border-color: var(--primary-gold); }
-    .cross-link-btn strong { font-size: 12.5px; font-weight: 900; color: #fbbf24; margin-bottom: 3px; }
-    .cross-link-btn span { font-size: 11px; color: var(--text-sub); }
+    .cross-link-btn:active { border-color: rgba(245, 185, 66, 0.6); }
+    .cross-link-btn strong { font-size: 12px; font-weight: 900; color: #fbbf24; margin-bottom: 3px; letter-spacing: -0.2px; }
+    .cross-link-btn span { font-size: 10.5px; color: var(--sub); }
 
-    /* 복사 완료 시 뜨는 행운 팝업 모달 */
+    /* ================= 디스클레이머 ================= */
+    .footer-note { text-align: center; padding: 4px 8px 0; }
+    .footer-note .fn-main { font-size: 10.5px; color: var(--muted); line-height: 1.65; font-weight: 600; word-break: keep-all; }
+    .footer-note .fn-brand { margin-top: 10px; font-size: 9.5px; color: #475569; letter-spacing: 0.16em; font-weight: 800; }
+
+    /* ================= 복사 완료 시 뜨는 행운 팝업 모달 ================= */
     .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(5px);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(2, 5, 12, 0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      z-index: 9999; justify-content: center; align-items: center; padding: 20px;
     }
     .modal-box {
-      background: #161c2a;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      max-width: 350px;
-      width: 100%;
-      padding: 22px 18px 18px;
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+      background: linear-gradient(170deg, #172035, #0b1220);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 22px; max-width: 350px; width: 100%; padding: 22px 18px 18px; text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       animation: popAnim 0.22s ease-out;
     }
-    @keyframes popAnim {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    @keyframes popAnim { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     .modal-icon { font-size: 34px; margin-bottom: 6px; }
-    .modal-title { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 4px; }
-    .modal-sub { font-size: 12px; color: var(--text-sub); line-height: 1.5; margin-bottom: 16px; }
-    .modal-sub strong { color: var(--primary-gold); }
-
+    .modal-title { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 4px; letter-spacing: -0.3px; }
+    .modal-sub { font-size: 12px; color: var(--sub); line-height: 1.55; margin-bottom: 16px; }
+    .modal-sub strong { color: var(--gold); }
     .modal-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .btn-modal-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 12.5px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 11px; text-decoration: none; font-weight: 800; font-size: 12.5px;
     }
-    .btn-gold {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #0b0f19;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    .btn-gold { background: linear-gradient(135deg, #f5b942 0%, #d97706 100%); color: #1a1205; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32); }
+    .btn-amulet { background: rgba(31, 41, 61, 0.8); border: 1px solid #3b82f6; color: #60a5fa; }
+    .btn-modal-close { background: transparent; border: none; color: var(--sub); font-size: 12px; padding: 6px; cursor: pointer; text-decoration: underline; }
+    .modal-disclosure { font-size: 12px; font-weight: 700; color: #fde68a; line-height: 1.4; margin-top: 12px; }
+
+    /* ================= 토스트 ================= */
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px);
+      background: rgba(12, 19, 33, 0.96); border: 1px solid rgba(245, 185, 66, 0.48);
+      color: #fde68a; padding: 11px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: -0.1px;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 10000; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 32px); text-align: center; line-height: 1.4;
     }
-    .btn-amulet {
-      background: #1f293d;
-      border: 1px solid #3b82f6;
-      color: #60a5fa;
-    }
-    .btn-modal-close {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      font-size: 12px;
-      padding: 6px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .modal-disclosure {
-      font-size: 12px;
-      font-weight: 700;
-      color: #fde68a;
-      line-height: 1.4;
-      margin-top: 12px;
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lotto-ball, .set-card, .dist-fill { animation: none; }
+      .btn-generate::before { animation: none; display: none; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge-top">STATLAB QUANT ENGINE</div>
-      <h1>로또 6/45 AI 통계 번호 추출</h1>
-      <p class="sub-title">역대 당첨 통계·합계·홀짝 비율 기반 5개 조합 자동 생성</p>
+      <div class="brand-line"><span class="brand-dot"></span> STATLAB · QUANT ENGINE <span class="ver">V2</span></div>
+      <h1>로또 6/45 <span class="gold-text">퀀트 엔진</span></h1>
+      <p class="sub-title">역대 당첨 통계 · 합계·홀짝·고저·AC값 기반 5조합 자동 추출</p>
     </header>
 
     <!-- 쿠팡 파트너스 필수 대가성 문구 (최상단 배치) -->
@@ -403,15 +542,96 @@
       <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로,<br>이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
 
+    <!-- 전략 모드 선택 -->
+    <section class="glass panel" aria-label="전략 모드 선택">
+      <div class="panel-head">
+        <span class="panel-title">⚡ 전략 모드</span>
+        <span class="panel-note">선택 즉시 재추출</span>
+      </div>
+      <div class="strategy-grid" role="group" aria-label="추출 전략">
+        <button type="button" class="strat-chip active" data-strat="golden" aria-pressed="true" onclick="selectStrategy('golden')">
+          <span class="chip-t">🎯 황금 밸런스</span>
+          <span class="chip-d">합계 100~175 · AC≥7</span>
+        </button>
+        <button type="button" class="strat-chip" data-strat="balance" aria-pressed="false" onclick="selectStrategy('balance')">
+          <span class="chip-t">🔥 균형+고저 집중</span>
+          <span class="chip-d">홀짝·저고 2:4~4:2 · 연속수≤1</span>
+        </button>
+        <button type="button" class="strat-chip" data-strat="cold" aria-pressed="false" onclick="selectStrategy('cold')">
+          <span class="chip-t">❄️ 저빈도·끝수 분산</span>
+          <span class="chip-d">최근 100회 저빈도 풀 · 끝수 5~6종</span>
+        </button>
+        <button type="button" class="strat-chip" data-strat="random" aria-pressed="false" onclick="selectStrategy('random')">
+          <span class="chip-t">🎲 순수 랜덤</span>
+          <span class="chip-d">통계 조건 없이 완전 무작위</span>
+        </button>
+      </div>
+      <div class="data-basis">
+        <span>📚 통계 기준 · 동행복권 1~1256회 (2026.12.26)</span>
+        <span>최근 100회 빈도 반영</span>
+      </div>
+    </section>
+
+    <!-- 접이식 고정수 · 제외수 상세 설정 -->
+    <details class="glass cfg-panel" id="cfgPanel">
+      <summary>
+        <span class="cfg-title">🎛️ 고정수 · 제외수 상세 설정</span>
+        <span class="cfg-summary" id="cfgSummary">고정 0 · 제외 0</span>
+      </summary>
+      <div class="cfg-body">
+        <div class="cfg-tools">
+          <div class="seg" role="group" aria-label="선택 모드">
+            <button type="button" id="modeFixed" class="seg-btn active-fixed" onclick="setPickMode('fixed')">고정수 선택</button>
+            <button type="button" id="modeExcluded" class="seg-btn" onclick="setPickMode('excluded')">제외수 선택</button>
+          </div>
+          <button type="button" class="btn-reset" onclick="resetFilters()">↺ 초기화</button>
+        </div>
+        <p class="cfg-hint" id="cfgHint">번호를 눌러 고정수(최대 5개)를 선택하세요. 모든 세트에 반드시 포함됩니다.</p>
+        <div class="num-grid" id="numGrid"></div>
+        <div class="cfg-selected">
+          <div class="sel-line"><span class="sel-tag gold">고정수</span><span id="fixedList" class="sel-list">없음</span></div>
+          <div class="sel-line"><span class="sel-tag red">제외수</span><span id="excludedList" class="sel-list">없음</span></div>
+        </div>
+      </div>
+    </details>
+
     <button type="button" class="btn-generate" onclick="generateAllSets()">
-      🎲 이번 주 AI 추천 5조합 새로 추출하기
+      🎲 이번 주 퀀트 5조합 새로 추출하기
     </button>
 
     <div class="set-list" id="setListContainer"></div>
 
-    <button type="button" class="btn-copy-all" onclick="copyAllSets()">
-      📋 추출된 5개 조합 전체 복사하기
-    </button>
+    <!-- 5조합 번호대 분포 미니 바 -->
+    <section class="glass dist-card" aria-label="5조합 번호대 분포">
+      <div class="panel-head" style="margin-bottom:9px;">
+        <span class="panel-title">📊 5조합 번호대 분포</span>
+        <span class="panel-note" id="distTotal">통합 30구</span>
+      </div>
+      <div class="dist-rows" id="distRows"></div>
+    </section>
+
+    <div class="action-row">
+      <button type="button" class="btn-copy-all" onclick="copyAllSets()">📋 5조합 전체 복사</button>
+      <button type="button" class="btn-save" onclick="saveCurrentSets()">💾 이 5조합 저장</button>
+    </div>
+
+    <!-- 내 번호 보관함 -->
+    <section class="glass vault-box" aria-label="내 번호 보관함">
+      <div class="vault-head">
+        <span class="panel-title">💾 내 번호 보관함</span>
+        <span class="vault-count" id="vaultCount">0 / 5</span>
+      </div>
+      <div id="vaultList"></div>
+    </section>
+
+    <!-- 천명당 무료 오늘의 운세 연결 배너 -->
+    <a class="cheon-banner" href="https://cheonmyeongdang.kr/?tab=daily" target="_blank" rel="noopener">
+      <span>
+        <span class="cb-t">🍀 오늘 내 사주 재물운·행운 숫자가 궁금하다면?</span>
+        <span class="cb-a">천명당 오늘의 운세 매일 무료 →</span>
+      </span>
+      <span class="cb-go">↗</span>
+    </a>
 
     <!-- 하단 쿠팡 파트너스 실시간 검색 + 2종 상품 고정 박스 -->
     <div class="coupang-section">
@@ -476,6 +696,14 @@
         </a>
       </div>
     </div>
+
+    <footer class="footer-note">
+      <p class="fn-main">
+        본 페이지는 과거 당첨 통계를 활용한 확률 시뮬레이션·참고용 도구이며, 실제 동행복권 추첨 결과와 무관합니다.<br>
+        로또 6/45는 매 회차 독립 시행으로 당첨 번호를 예측할 수 없습니다.
+      </p>
+      <div class="fn-brand">STATLAB · QUANT ENGINE V2</div>
+    </footer>
   </div>
 
   <!-- 번호 복사 시 뜨는 모달 팝업 -->
@@ -509,6 +737,8 @@
     </div>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     const WORKER_URL = "https://coupang-api.aom100.workers.dev";
     // 쿠팡 파트너스 채널 아이디(partners.coupang.com > 마이페이지 > 채널 아이디 관리에 실제 등록된 값만 사용)
@@ -528,6 +758,12 @@
     });
     let currentSets = [];
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
     function quickSearch(word) {
       document.getElementById('coupangKeyword').value = word;
       searchCoupangProducts();
@@ -544,7 +780,7 @@
       }
 
       resultArea.style.display = 'block';
-      resultArea.innerHTML = `<div class="search-status-msg">🔍 쿠팡에서 '${keyword}' 실시간 최저가를 찾는 중...</div>`;
+      resultArea.innerHTML = `<div class="search-status-msg">🔍 쿠팡에서 '${escapeHtml(keyword)}' 실시간 최저가를 찾는 중...</div>`;
 
       try {
         const res = await fetch(`${WORKER_URL}/?keyword=${encodeURIComponent(keyword)}&limit=6&subId=${encodeURIComponent(COUPANG_CHANNEL_ID)}`);
@@ -563,7 +799,7 @@
           const freeBadge = item.isFreeShipping ? `<span class="api-badge-free">무료배송</span>` : '';
 
           html += `
-            <a href="${item.productUrl}" target="_blank" class="api-prod-card">
+            <a href="${withCoupangChannel(item.productUrl)}" target="_blank" class="api-prod-card">
               <img src="${item.productImage}" alt="" class="api-prod-thumb" onerror="this.style.display='none'">
               <div class="api-prod-body">
                 <div class="api-prod-badges">${rocketBadge}${freeBadge}</div>
@@ -580,6 +816,74 @@
         resultArea.innerHTML = `<div class="search-status-msg" style="color:#f87171;">일시적인 통신 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.</div>`;
       }
     }
+
+    /* ============================================================
+       퀀트 엔진 — 통계 데이터 & 전략
+       ============================================================ */
+    // 최근 100회(제1157~1256회, 2026.12.26 기준) 번호별 출현 횟수 (index 0 = 1번)
+    const FREQ_RECENT = [13,11,14,12,11,13,14,12,15,9,11,13,17,10,15,20,10,17,13,14,11,11,18,17,15,10,20,19,13,10,15,12,12,10,11,13,12,18,14,13,12,16,10,12,12];
+    // 전체 1~1256회 누적 출현 횟수 (동률 정렬 보조 기준)
+    const FREQ_ALL = [172,158,172,165,155,167,171,159,139,164,169,181,184,175,171,175,171,183,173,173,169,148,154,170,155,166,184,161,157,158,172,148,177,188,164,167,174,175,169,176,153,161,168,167,178];
+
+    // 저빈도 풀: 최근 100회 출현이 적은 하위 22개 번호 (동률은 누적 출현이 적은 순)
+    const COLD_POOL = (function () {
+      const nums = Array.from({ length: 45 }, (_, i) => i + 1);
+      nums.sort((a, b) =>
+        (FREQ_RECENT[a - 1] - FREQ_RECENT[b - 1]) ||
+        (FREQ_ALL[a - 1] - FREQ_ALL[b - 1]) ||
+        (a - b)
+      );
+      return new Set(nums.slice(0, 22));
+    })();
+
+    const STRATEGIES = {
+      golden: {
+        label: '🎯 황금 밸런스',
+        desc: '합계 100~175 · AC≥7',
+        accept: function (st) { return st.sum >= 100 && st.sum <= 175 && st.ac >= 7; },
+        score: function (st) { return (st.sum >= 100 && st.sum <= 175 ? 40 : 0) + st.ac * 6; }
+      },
+      balance: {
+        label: '🔥 균형+고저 집중',
+        desc: '홀짝·저고 2:4~4:2 · 연속수≤1 · 합계 100~175 · AC≥7',
+        accept: function (st) {
+          return st.sum >= 100 && st.sum <= 175 && st.ac >= 7 &&
+            st.odd >= 2 && st.odd <= 4 && st.low >= 2 && st.low <= 4 && st.consec <= 1;
+        },
+        score: function (st) {
+          let s = 0;
+          if (st.sum >= 100 && st.sum <= 175) s += 20;
+          if (st.ac >= 7) s += 20;
+          if (st.odd >= 2 && st.odd <= 4) s += 15;
+          if (st.low >= 2 && st.low <= 4) s += 15;
+          if (st.consec <= 1) s += 10;
+          return s + st.buckets * 2 + st.lastDigits;
+        }
+      },
+      cold: {
+        label: '❄️ 저빈도·끝수 분산',
+        desc: '최근 100회 저빈도 풀 5개↑ · 서로 다른 끝수 6종',
+        accept: function (st, tier) {
+          return tier === 0 ? (st.cold >= 5 && st.lastDigits === 6) : (st.cold >= 4 && st.lastDigits >= 5);
+        },
+        score: function (st) {
+          return st.cold * 10 + st.lastDigits * 9 + (st.sum >= 100 && st.sum <= 175 ? 8 : 0) + Math.min(st.ac, 9);
+        }
+      },
+      random: {
+        label: '🎲 순수 랜덤',
+        desc: '통계 조건 없이 완전 무작위',
+        accept: function () { return true; },
+        score: function () { return 0; }
+      }
+    };
+
+    const state = {
+      strategy: 'golden',
+      pickMode: 'fixed',
+      fixed: new Set(),
+      excluded: new Set()
+    };
 
     function getBallClass(num) {
       if (num <= 10) return 'ball-y';
@@ -599,64 +903,278 @@
       return diffs.size - (nums.length - 1);
     }
 
-    function pickOneSet() {
-      const set = new Set();
-      while (set.size < 6) {
-        set.add(Math.floor(Math.random() * 45) + 1);
+    function statsOf(nums) {
+      const sum = nums.reduce((a, c) => a + c, 0);
+      const odd = nums.filter(n => n % 2 === 1).length;
+      const low = nums.filter(n => n <= 22).length;
+      const ac = calculateAC(nums);
+      const buckets = new Set(nums.map(n => Math.floor((n - 1) / 10))).size;
+      const lastDigits = new Set(nums.map(n => n % 10)).size;
+      let consec = 0;
+      for (let i = 1; i < nums.length; i++) if (nums[i] - nums[i - 1] === 1) consec++;
+      let cold = 0;
+      nums.forEach(n => { if (COLD_POOL.has(n)) cold++; });
+      return { sum, odd, even: 6 - odd, low, high: 6 - low, ac, buckets, lastDigits, consec, cold };
+    }
+
+    // 퀀트 적합도: 역대 1등 당첨 통계 분포와의 부합도 (0~100점)
+    function computeFit(nums, st) {
+      st = st || statsOf(nums);
+      const p = {};
+      if (st.sum >= 100 && st.sum <= 175) p.sum = 20;
+      else {
+        const d = st.sum < 100 ? 100 - st.sum : st.sum - 175;
+        p.sum = Math.max(0, 20 - Math.ceil(d * 0.8));
       }
-      return Array.from(set).sort((a, b) => a - b);
+      p.ac = st.ac >= 7 ? 20 : (st.ac === 6 ? 12 : 4);
+      const parity = function (k) { return k === 3 ? 15 : (k === 2 || k === 4) ? 12 : (k === 1 || k === 5) ? 6 : 2; };
+      p.odd = parity(st.odd);
+      p.low = parity(st.low);
+      p.bucket = { 5: 15, 4: 13, 3: 9, 2: 4, 1: 0 }[st.buckets] || 0;
+      p.last = st.lastDigits >= 6 ? 10 : st.lastDigits === 5 ? 8 : st.lastDigits === 4 ? 5 : st.lastDigits === 3 ? 2 : 0;
+      p.consec = st.consec === 0 ? 5 : st.consec === 1 ? 4 : st.consec === 2 ? 1 : 0;
+      const score = p.sum + p.ac + p.odd + p.low + p.bucket + p.last + p.consec;
+      const grade = score >= 90 ? 'S' : score >= 80 ? 'A' : 'B';
+      return { score, grade, points: p };
+    }
+
+    /* ---------- 추출 알고리즘 ---------- */
+    function sampleFromPool(pool, k) {
+      const a = pool.slice();
+      for (let i = 0; i < k; i++) {
+        const j = i + Math.floor(Math.random() * (a.length - i));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a.slice(0, k);
+    }
+
+    function makeCandidate() {
+      const fixed = Array.from(state.fixed);
+      const need = 6 - fixed.length;
+      const pool = [];
+      for (let n = 1; n <= 45; n++) {
+        if (!state.fixed.has(n) && !state.excluded.has(n)) pool.push(n);
+      }
+      const rest = sampleFromPool(pool, need);
+      return fixed.concat(rest).sort((a, b) => a - b);
+    }
+
+    function pickByStrategy(key, avoidSet) {
+      const strat = STRATEGIES[key] || STRATEGIES.golden;
+      const MAX = key === 'cold' ? 4000 : 1500;
+      let best = null, bestScore = -Infinity;
+      for (let i = 0; i < MAX; i++) {
+        const nums = makeCandidate();
+        const sig = nums.join(',');
+        if (avoidSet && avoidSet.has(sig)) continue;
+        const st = statsOf(nums);
+        const tier = (key === 'cold' && i < 800) ? 0 : 1;
+        const sc = strat.score(st, nums);
+        if (sc > bestScore) { bestScore = sc; best = nums; }
+        if (strat.accept(st, tier)) return nums;
+      }
+      return best || makeCandidate();
     }
 
     function generateAllSets() {
       const setNames = ['A', 'B', 'C', 'D', 'E'];
+      const used = new Set();
       currentSets = [];
-      const container = document.getElementById('setListContainer');
-      container.innerHTML = '';
-
       setNames.forEach(name => {
-        const nums = pickOneSet();
+        const nums = pickByStrategy(state.strategy, used);
+        used.add(nums.join(','));
         currentSets.push({ name, nums });
+      });
+      renderSets();
+    }
 
-        const sum = nums.reduce((acc, cur) => acc + cur, 0);
-        const oddCount = nums.filter(n => n % 2 !== 0).length;
-        const evenCount = 6 - oddCount;
-        const ac = calculateAC(nums);
+    function renderSets() {
+      const container = document.getElementById('setListContainer');
+      container.innerHTML = currentSets.map((s, ci) => {
+        const st = statsOf(s.nums);
+        const fit = computeFit(s.nums, st);
+        const gradeClass = fit.grade === 'S' ? 'grade-s' : fit.grade === 'A' ? 'grade-a' : 'grade-b';
+        const tip = `적합도 ${fit.score}점 — 합계 ${fit.points.sum}/20 · AC ${fit.points.ac}/20 · 홀짝 ${fit.points.odd}/15 · 저고 ${fit.points.low}/15 · 구간 ${fit.points.bucket}/15 · 끝수 ${fit.points.last}/10 · 연속 ${fit.points.consec}/5`;
+        return `
+          <div class="set-card ${fit.grade === 'S' ? 'top-grade' : ''}" style="--ci:${ci}">
+            <div class="set-header">
+              <div class="set-id">
+                <span class="set-letter">SET <b>${s.name}</b></span>
+                <span class="grade ${gradeClass}" title="${tip}"><span class="g-k">적합도</span>${fit.grade}·${fit.score}</span>
+              </div>
+              <button type="button" class="btn-copy-one" onclick="copySingleSet('${s.name}')" aria-label="${s.name} 세트 번호 복사" title="${s.name} 세트 복사">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              </button>
+            </div>
+            <div class="ball-row">
+              ${s.nums.map((n, i) => `<div class="lotto-ball ${getBallClass(n)}" style="--i:${i}">${n}</div>`).join('')}
+            </div>
+            <div class="metrics">
+              <div class="metric"><span class="m-k">합계</span><span class="m-v">${st.sum}</span></div>
+              <div class="metric"><span class="m-k">홀:짝</span><span class="m-v">${st.odd}:${st.even}</span></div>
+              <div class="metric"><span class="m-k">저:고</span><span class="m-v">${st.low}:${st.high}</span></div>
+              <div class="metric"><span class="m-k">AC값</span><span class="m-v">${st.ac}</span></div>
+            </div>
+          </div>`;
+      }).join('');
+      renderDistribution();
+    }
 
-        const card = document.createElement('div');
-        card.className = 'set-card';
-        card.innerHTML = `
-          <div class="set-header">
-            <span class="set-name">${name} 세트</span>
-            <span class="set-stats">합: ${sum} ｜ 홀짝 ${oddCount}:${evenCount} ｜ AC: ${ac}</span>
-          </div>
-          <div class="ball-row">
-            ${nums.map(n => `<div class="lotto-ball ${getBallClass(n)}">${n}</div>`).join('')}
-          </div>
-        `;
-        container.appendChild(card);
+    /* ---------- 5조합 번호대 분포 미니 바 ---------- */
+    const BUCKETS = [
+      { label: '1~10', min: 1, max: 10 },
+      { label: '11~20', min: 11, max: 20 },
+      { label: '21~30', min: 21, max: 30 },
+      { label: '31~40', min: 31, max: 40 },
+      { label: '41~45', min: 41, max: 45 }
+    ];
+
+    function renderDistribution() {
+      const counts = BUCKETS.map(b => currentSets.reduce((acc, s) => acc + s.nums.filter(n => n >= b.min && n <= b.max).length, 0));
+      const max = Math.max(1, ...counts);
+      const total = counts.reduce((a, c) => a + c, 0);
+      document.getElementById('distTotal').textContent = `통합 ${total}구`;
+      document.getElementById('distRows').innerHTML = BUCKETS.map((b, i) => {
+        const c = counts[i];
+        const pct = Math.round((c / max) * 100);
+        return `<div class="dist-row ${c === 0 ? 'zero' : ''}">
+          <span class="dist-label">${b.label}</span>
+          <div class="dist-track"><div class="dist-fill" style="--i:${i}; width:${pct}%"></div></div>
+          <span class="dist-count">${c}개</span>
+        </div>`;
+      }).join('');
+    }
+
+    /* ---------- 전략 선택 UI ---------- */
+    function applyStrategyUI() {
+      document.querySelectorAll('.strat-chip').forEach(el => {
+        const on = el.dataset.strat === state.strategy;
+        el.classList.toggle('active', on);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function selectStrategy(key) {
+      if (!STRATEGIES[key]) return;
+      state.strategy = key;
+      applyStrategyUI();
+      generateAllSets();
+      toast(`${STRATEGIES[key].label} 전략으로 다시 추출했어요`);
+    }
+
+    /* ---------- 고정수 · 제외수 그리드 ---------- */
+    function buildNumGrid() {
+      let h = '';
+      for (let n = 1; n <= 45; n++) {
+        h += `<button type="button" class="num-cell" data-n="${n}" onclick="toggleNumber(${n})" aria-label="${n}번" aria-pressed="false">${n}</button>`;
+      }
+      document.getElementById('numGrid').innerHTML = h;
+    }
+
+    function refreshFilterUI() {
+      document.querySelectorAll('#numGrid .num-cell').forEach(el => {
+        const n = Number(el.dataset.n);
+        const isFixed = state.fixed.has(n);
+        const isExcluded = state.excluded.has(n);
+        el.classList.toggle('fixed', isFixed);
+        el.classList.toggle('excluded', isExcluded);
+        el.setAttribute('aria-pressed', (isFixed || isExcluded) ? 'true' : 'false');
+      });
+      document.getElementById('cfgSummary').textContent = `고정 ${state.fixed.size} · 제외 ${state.excluded.size}`;
+      const f = Array.from(state.fixed).sort((a, b) => a - b);
+      const x = Array.from(state.excluded).sort((a, b) => a - b);
+      document.getElementById('fixedList').textContent = f.length ? f.join(', ') : '없음';
+      document.getElementById('excludedList').textContent = x.length ? x.join(', ') : '없음';
+    }
+
+    function setPickMode(mode) {
+      state.pickMode = mode;
+      const bf = document.getElementById('modeFixed');
+      const be = document.getElementById('modeExcluded');
+      bf.className = 'seg-btn' + (mode === 'fixed' ? ' active-fixed' : '');
+      be.className = 'seg-btn' + (mode === 'excluded' ? ' active-excluded' : '');
+      document.getElementById('cfgHint').textContent = mode === 'fixed'
+        ? '번호를 눌러 고정수(최대 5개)를 선택하세요. 모든 세트에 반드시 포함됩니다.'
+        : '번호를 눌러 제외수(최대 15개)를 선택하세요. 어떤 세트에도 나오지 않습니다.';
+    }
+
+    function toggleNumber(n) {
+      if (state.pickMode === 'fixed') {
+        if (state.fixed.has(n)) state.fixed.delete(n);
+        else {
+          if (state.fixed.size >= 5) { toast('고정수는 최대 5개까지 선택할 수 있어요'); return; }
+          state.excluded.delete(n);
+          state.fixed.add(n);
+        }
+      } else {
+        if (state.excluded.has(n)) state.excluded.delete(n);
+        else {
+          if (state.excluded.size >= 15) { toast('제외수는 최대 15개까지 선택할 수 있어요'); return; }
+          state.fixed.delete(n);
+          state.excluded.add(n);
+        }
+      }
+      refreshFilterUI();
+    }
+
+    function resetFilters() {
+      state.fixed.clear();
+      state.excluded.clear();
+      refreshFilterUI();
+      toast('고정수·제외수 설정을 초기화했어요');
+    }
+
+    /* ---------- 복사 ---------- */
+    function formatSetLine(s) {
+      return `${s.name} 세트: ${s.nums.map(n => String(n).padStart(2, '0')).join(', ')}`;
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function copyText(text, onDone, onFail) {
+      const done = function () { if (onDone) onDone(); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          if (fallbackCopy(text)) done(); else if (onFail) onFail();
+        });
+      } else {
+        if (fallbackCopy(text)) done(); else if (onFail) onFail();
+      }
+    }
+
+    function copySingleSet(name) {
+      const s = currentSets.find(x => x.name === name);
+      if (!s) return;
+      copyText(formatSetLine(s), function () {
+        toast(`⧉ ${s.name} 세트 번호를 복사했어요`);
       });
     }
 
     function copyAllSets() {
       if (currentSets.length === 0) generateAllSets();
 
-      let copyText = "[STATLAB 로또 6/45 AI 추천 번호]\n\n";
+      let copyTextVal = "[STATLAB 로또 6/45 AI 추천 번호]\n\n";
       currentSets.forEach(s => {
-        copyText += `${s.name} 세트: ${s.nums.map(n => String(n).padStart(2, '0')).join(', ')}\n`;
+        copyTextVal += formatSetLine(s) + "\n";
       });
-      copyText += "\n🍀 1등 당첨을 진심으로 기원합니다!";
+      copyTextVal += "\n🍀 1등 당첨을 진심으로 기원합니다!";
 
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(copyText).then(showLuckyModal).catch(showLuckyModal);
-      } else {
-        const tempArea = document.createElement("textarea");
-        tempArea.value = copyText;
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempArea);
-        showLuckyModal();
-      }
+      copyText(copyTextVal, showLuckyModal, showLuckyModal);
     }
 
     function showLuckyModal() {
@@ -667,11 +1185,141 @@
       document.getElementById('luckyModal').style.display = 'none';
     }
 
-    window.onclick = function(e) {
+    window.onclick = function (e) {
       const modal = document.getElementById('luckyModal');
       if (e.target === modal) closeLuckyModal();
     };
 
+    /* ---------- 내 번호 보관함 (localStorage · 최대 5개) ---------- */
+    const VAULT_KEY = 'luckypick_quant_vault_v2';
+    const VAULT_MAX = 5;
+    let vault = [];
+    let openVaultId = null;
+
+    function loadVault() {
+      try {
+        const raw = localStorage.getItem(VAULT_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(v => v && Array.isArray(v.sets)).slice(0, VAULT_MAX) : [];
+      } catch (e) { return []; }
+    }
+
+    function persistVault() {
+      try { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); } catch (e) {}
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function fmtSavedAt(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function renderVault() {
+      const box = document.getElementById('vaultList');
+      document.getElementById('vaultCount').textContent = `${vault.length} / ${VAULT_MAX}`;
+      if (!vault.length) {
+        box.innerHTML = `<div class="vault-empty">저장된 조합이 아직 없어요.<br>마음에 드는 5조합이 있으면 <b>💾 이 5조합 저장</b>을 눌러 보관해 두세요.</div>`;
+        return;
+      }
+      box.innerHTML = vault.map(v => {
+        const fits = v.sets.map(s => computeFit(s.nums));
+        const sCount = fits.filter(f => f.grade === 'S').length;
+        const aCount = fits.filter(f => f.grade === 'A').length;
+        const stratLabel = STRATEGIES[v.strategy] ? STRATEGIES[v.strategy].label : '🎯 황금 밸런스';
+        const filterNote = (v.fixed && v.fixed.length ? ` · 고정 ${v.fixed.join(',')}` : '') +
+          (v.excluded && v.excluded.length ? ` · 제외 ${v.excluded.length}개` : '');
+        const isOpen = openVaultId === v.id;
+        return `<div class="vault-item ${isOpen ? 'open' : ''}">
+          <div class="vault-item-head">
+            <div class="vault-meta">
+              <div class="vault-date">${fmtSavedAt(v.savedAt)}</div>
+              <div class="vault-sub">${stratLabel} · 5조합 · S ${sCount} / A ${aCount}${filterNote}</div>
+            </div>
+            <div class="vault-btns">
+              <button type="button" class="vault-btn" onclick="toggleVaultItem('${v.id}')">${isOpen ? '닫기' : '재확인'}</button>
+              <button type="button" class="vault-btn del" onclick="deleteVaultItem('${v.id}')">삭제</button>
+            </div>
+          </div>
+          <div class="vault-detail">
+            ${v.sets.map(s => {
+              const st = statsOf(s.nums);
+              return `<div class="vault-line">
+                <span class="vl-name">${s.name}</span>
+                <span class="vl-nums">${s.nums.map(pad2).join(' · ')}</span>
+                <span class="vl-stats">합 ${st.sum} · ${st.odd}:${st.even} · AC ${st.ac}</span>
+              </div>`;
+            }).join('')}
+            <button type="button" class="btn-load-saved" onclick="loadVaultItem('${v.id}')">↺ 이 5조합 메인에 불러오기</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function saveCurrentSets() {
+      if (!currentSets.length) return;
+      const rec = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        savedAt: new Date().toISOString(),
+        strategy: state.strategy,
+        fixed: Array.from(state.fixed).sort((a, b) => a - b),
+        excluded: Array.from(state.excluded).sort((a, b) => a - b),
+        sets: currentSets.map(s => ({ name: s.name, nums: s.nums.slice() }))
+      };
+      vault.unshift(rec);
+      let evicted = false;
+      if (vault.length > VAULT_MAX) { vault = vault.slice(0, VAULT_MAX); evicted = true; }
+      persistVault();
+      renderVault();
+      toast(evicted ? '💾 저장 완료 · 보관함이 가득 차 가장 오래된 기록을 정리했어요' : '💾 이 5조합을 보관함에 저장했어요');
+    }
+
+    function toggleVaultItem(id) {
+      openVaultId = (openVaultId === id) ? null : id;
+      renderVault();
+    }
+
+    function deleteVaultItem(id) {
+      vault = vault.filter(v => v.id !== id);
+      if (openVaultId === id) openVaultId = null;
+      persistVault();
+      renderVault();
+      toast('보관함에서 삭제했어요');
+    }
+
+    function loadVaultItem(id) {
+      const v = vault.find(x => x.id === id);
+      if (!v) return;
+      currentSets = v.sets.map(s => ({ name: s.name, nums: s.nums.slice().sort((a, b) => a - b) }));
+      state.strategy = STRATEGIES[v.strategy] ? v.strategy : 'golden';
+      state.fixed = new Set(v.fixed || []);
+      state.excluded = new Set(v.excluded || []);
+      applyStrategyUI();
+      refreshFilterUI();
+      renderSets();
+      const el = document.getElementById('setListContainer');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('↺ 보관함의 5조합을 불러왔어요');
+    }
+
+    /* ---------- 토스트 ---------- */
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* ---------- 초기화 ---------- */
+    buildNumGrid();
+    applyStrategyUI();
+    refreshFilterUI();
+    setPickMode('fixed');
+    vault = loadVault();
+    renderVault();
     generateAllSets();
   </script>
 </body>
